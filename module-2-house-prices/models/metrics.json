@@ -1,0 +1,77 @@
+{
+  "linear_regression": {
+    "rmse_log": 0.132140244775541,
+    "mae_log": 0.09216772105847351,
+    "r2_log": 0.896420504963883,
+    "rmse_real": 22478.539056501733,
+    "mae_real": 15680.621920562451,
+    "mape_pct": 9.405440942817577,
+    "train_time_sec": 0.014440200000535697
+  },
+  "ridge": {
+    "rmse_log": 0.1299108910736003,
+    "mae_log": 0.08885841874025793,
+    "r2_log": 0.8998860264809945,
+    "rmse_real": 22121.517801010144,
+    "mae_real": 15280.348726523795,
+    "mape_pct": 9.308021760650721,
+    "train_time_sec": 0.20926420000068902,
+    "alpha": 100.0
+  },
+  "lasso": {
+    "rmse_log": 0.12206535622734123,
+    "mae_log": 0.0834067348001071,
+    "r2_log": 0.9116129943408239,
+    "rmse_real": 19879.720951543957,
+    "mae_real": 14138.814996879286,
+    "mape_pct": 8.700685312909522,
+    "train_time_sec": 18.547080500000448,
+    "alpha": 0.003,
+    "n_features_total": 220,
+    "n_features_selected": 93,
+    "n_features_dropped": 127
+  },
+  "elasticnet": {
+    "rmse_log": 0.1224033030911369,
+    "mae_log": 0.08342756116907221,
+    "r2_log": 0.9111229050791211,
+    "rmse_real": 20002.93304557028,
+    "mae_real": 14151.85196807114,
+    "mape_pct": 8.706234925472204,
+    "train_time_sec": 16.25034339999911,
+    "alpha": 0.003,
+    "l1_ratio": 0.8
+  },
+  "gradient_boosting": {
+    "rmse_log": 0.12368558374763622,
+    "mae_log": 0.083487705152918,
+    "r2_log": 0.90925102221684,
+    "rmse_real": 20180.49518024694,
+    "mae_real": 14431.019111331845,
+    "mape_pct": 8.772436695241437,
+    "train_time_sec": 4.283130899999378
+  },
+  "stacking": {
+    "rmse_log": 0.12117941778344642,
+    "mae_log": 0.08073783171990473,
+    "r2_log": 0.9128913468893572,
+    "rmse_real": 19625.885804290516,
+    "mae_real": 13731.222188144913,
+    "mape_pct": 8.468889155688908,
+    "train_time_sec": 11.527493499999764
+  },
+  "best_model": "Stacking",
+  "meta": {
+    "best_model_by_rmse_log": "Stacking",
+    "target": "log1p(SalePrice)",
+    "n_features": 220,
+    "n_train": 1166,
+    "n_test": 292,
+    "n_outliers_removed": 2,
+    "test_size": 0.2,
+    "random_state": 42,
+    "dataset": "House Prices — Advanced Regression Techniques (Kaggle)",
+    "trained_at": "2026-12-05",
+    "author": "Гребенёв Т.А., АСОиУбз-23-2"
+  }
+}

@@ -14,7 +14,7 @@
 | # | Модуль | Тема | Статус | Ссылка |
 |---|---|---|---|---|
 | 1 | module-1-titanic | Введение в Data Science и EDA + бинарная классификация | ✅ Готово | [Открыть](./module-1-titanic/) |
-| 2 | module-2-house-prices | Предобработка данных и регрессия | ⏳ Ожидается | — |
+| 2 | module-2-house-prices | Предобработка данных и регрессия | ✅ Готово | [Открыть](./module-2-house-prices/) |
 | 3 | module-3-churn | Ансамблевые методы | ⏳ Ожидается | — |
 
 ## 📊 Сводная таблица результатов
@@ -22,8 +22,12 @@
 | Модуль | Задача | Лучшая модель | Основная метрика | Дата сдачи |
 |---|---|---|---|---|
 | module-1-titanic | Бинарная классификация (Titanic) | **Logistic Regression** | ROC-AUC = **0.8486** | 2026-11-29 |
-| module-2-house-prices | Регрессия (House Prices) | — | — | — |
+| module-2-house-prices | Регрессия (House Prices) | **Stacking** (Ridge + Lasso + GB) | R² = **0.9129**, RMSE(log) = **0.1212** | 2026-12-05 |
 | module-3-churn | Классификация (Customer Churn) | — | — | — |
+
+> По модулю 2 формально лучшая модель — Stacking, но разрыв с Lasso (R² = 0.9116)
+> составляет 0.0013, то есть в пределах шума. Для практического использования
+> рекомендуется Lasso: та же точность, 93 признака из 220 и интерпретируемость.
 
 ## 📁 Структура репозитория
 
@@ -32,21 +36,28 @@ ml-course-grebenyov/
 ├── README.md                  ← этот файл: описание курса и сводные результаты
 ├── .gitignore                 ← исключены __pycache__, .ipynb_checkpoints, .venv
 │
-└── module-1-titanic/          ← 📁 Модуль 1: EDA + бинарная классификация
-    ├── README.md              ← описание модуля, метрики, быстрый старт
-    ├── notebook.ipynb         ← полный отчёт из 14 разделов (все ячейки исполнены)
-    ├── requirements.txt       ← зафиксированные версии зависимостей
-    ├── data/                  ← train.csv, test.csv, titanic_info.md
-    ├── models/                ← *.pkl (LR, DT, RF, scaler, le_sex),
-    │                            feature_cols.json, metrics.json
-    └── examples/              ← PNG-визуализации из ноутбука
+├── module-1-titanic/          ← 📁 Модуль 1: EDA + бинарная классификация
+│   ├── README.md
+│   ├── notebook.ipynb
+│   ├── requirements.txt
+│   ├── data/                  ← train.csv, test.csv, titanic_info.md
+│   ├── models/                ← *.pkl, feature_cols.json, metrics.json
+│   └── examples/              ← PNG-визуализации
+│
+└── module-2-house-prices/     ← 📁 Модуль 2: предобработка + регрессия
+    ├── README.md
+    ├── notebook.ipynb
+    ├── requirements.txt
+    ├── data/                  ← train.csv, test.csv, house_prices_info.md
+    ├── models/                ← 6 моделей .pkl, scaler, feature_cols.json, metrics.json
+    └── examples/              ← 8 PNG-визуализаций
 ```
 
 ## 🚀 Как запустить любой модуль
 
 ```bash
 git clone https://github.com/grebenyovta-cloud/ml-course-grebenyov.git
-cd ml-course-grebenyov/module-1-titanic
+cd ml-course-grebenyov/module-2-house-prices
 pip install -r requirements.txt
 jupyter notebook notebook.ipynb     # или: jupyter nbconvert --to notebook --execute --inplace notebook.ipynb
 ```
