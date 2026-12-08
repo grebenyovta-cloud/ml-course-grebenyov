@@ -1,0 +1,73 @@
+{
+  "random_forest": {
+    "Accuracy": 0.7764371894960965,
+    "Precision": 0.5608247422680412,
+    "Recall": 0.7272727272727273,
+    "F1": 0.6332945285215367,
+    "ROC-AUC": 0.8415975612906558,
+    "Time, sec": 1.0669433000002755
+  },
+  "xgboost": {
+    "Accuracy": 0.7601135557132718,
+    "Precision": 0.5378151260504201,
+    "Recall": 0.6844919786096256,
+    "F1": 0.6023529411764705,
+    "ROC-AUC": 0.8289545067038674,
+    "Time, sec": 0.40546309999990626
+  },
+  "lightgbm": {
+    "Accuracy": 0.7643718949609652,
+    "Precision": 0.5408560311284046,
+    "Recall": 0.7433155080213903,
+    "F1": 0.6261261261261262,
+    "ROC-AUC": 0.8332041644062104,
+    "Time, sec": 0.18371200000183308
+  },
+  "catboost": {
+    "Accuracy": 0.7565649396735273,
+    "Precision": 0.5289719626168224,
+    "Recall": 0.7566844919786097,
+    "F1": 0.6226622662266227,
+    "ROC-AUC": 0.8336355886228008,
+    "Time, sec": 1.041306799997983
+  },
+  "lightgbm_optuna": {
+    "accuracy": 0.7437899219304471,
+    "precision": 0.5111111111111111,
+    "recall": 0.7994652406417112,
+    "f1": 0.6235662148070907,
+    "roc_auc": 0.8472861608411482,
+    "cv_roc_auc": 0.849160672636442,
+    "train_time_sec": 0.14578260000052978,
+    "optuna_time_sec": 29.572868999999628,
+    "n_trials": 30
+  },
+  "best_model": "LightGBM (Optuna)",
+  "best_roc_auc": 0.8472861608411482,
+  "best_params": {
+    "n_estimators": 250,
+    "num_leaves": 30,
+    "max_depth": 3,
+    "learning_rate": 0.022518411370374237,
+    "subsample": 0.561018836190113,
+    "colsample_bytree": 0.5239365169142313,
+    "min_child_samples": 28,
+    "reg_alpha": 0.07733149444366294,
+    "reg_lambda": 3.0321378678106936
+  },
+  "meta": {
+    "target": "Churn (Yes=1, No=0)",
+    "class_balance": {
+      "no": 5174,
+      "yes": 1869
+    },
+    "n_features": 24,
+    "n_train": 5634,
+    "n_test": 1409,
+    "test_size": 0.2,
+    "random_state": 42,
+    "dataset": "Telco Customer Churn (Kaggle / IBM sample)",
+    "trained_at": "2026-12-09",
+    "author": "Гребенёв Т.А., АСОиУбз-23-2"
+  }
+}

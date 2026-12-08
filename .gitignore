@@ -32,6 +32,9 @@ desktop.ini
 *.7z
 *.tar.gz
 
+# --- Служебные файлы CatBoost ---
+catboost_info/
+
 # --- Логи и временные файлы ---
 *.log
 tmp/

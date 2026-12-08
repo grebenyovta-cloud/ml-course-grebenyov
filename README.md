@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | 1 | module-1-titanic | Введение в Data Science и EDA + бинарная классификация | ✅ Готово | [Открыть](./module-1-titanic/) |
 | 2 | module-2-house-prices | Предобработка данных и регрессия | ✅ Готово | [Открыть](./module-2-house-prices/) |
-| 3 | module-3-churn | Ансамблевые методы | ⏳ Ожидается | — |
+| 3 | module-3-churn | Ансамблевые методы (RF, XGBoost, LightGBM, CatBoost) | ✅ Готово | [Открыть](./module-3-churn/) |
 
 ## 📊 Сводная таблица результатов
 
@@ -23,7 +23,7 @@
 |---|---|---|---|---|
 | module-1-titanic | Бинарная классификация (Titanic) | **Logistic Regression** | ROC-AUC = **0.8486** | 2026-11-29 |
 | module-2-house-prices | Регрессия (House Prices) | **Stacking** (Ridge + Lasso + GB) | R² = **0.9129**, RMSE(log) = **0.1212** | 2026-12-05 |
-| module-3-churn | Классификация (Customer Churn) | — | — | — |
+| module-3-churn | Классификация (Customer Churn) | **LightGBM + Optuna** | ROC-AUC = **0.8473**, Recall = 0.799 | 2026-12-09 |
 
 > По модулю 2 формально лучшая модель — Stacking, но разрыв с Lasso (R² = 0.9116)
 > составляет 0.0013, то есть в пределах шума. Для практического использования
@@ -44,20 +44,28 @@ ml-course-grebenyov/
 │   ├── models/                ← *.pkl, feature_cols.json, metrics.json
 │   └── examples/              ← PNG-визуализации
 │
-└── module-2-house-prices/     ← 📁 Модуль 2: предобработка + регрессия
+├── module-2-house-prices/     ← 📁 Модуль 2: предобработка + регрессия
+│   ├── README.md
+│   ├── notebook.ipynb
+│   ├── requirements.txt
+│   ├── data/                  ← train.csv, test.csv, house_prices_info.md
+│   ├── models/                ← 6 моделей .pkl, scaler, feature_cols.json, metrics.json
+│   └── examples/              ← 8 PNG-визуализаций
+│
+└── module-3-churn/            ← 📁 Модуль 3: ансамблевые методы, Optuna, SHAP
     ├── README.md
     ├── notebook.ipynb
     ├── requirements.txt
-    ├── data/                  ← train.csv, test.csv, house_prices_info.md
-    ├── models/                ← 6 моделей .pkl, scaler, feature_cols.json, metrics.json
-    └── examples/              ← 8 PNG-визуализаций
+    ├── data/                  ← telco_churn.csv, churn_info.md
+    ├── models/                ← RF/XGB/LGBM/Cat/лучшая, scaler, label_encoders, metrics
+    └── examples/              ← 10 PNG (EDA, ROC, SHAP)
 ```
 
 ## 🚀 Как запустить любой модуль
 
 ```bash
 git clone https://github.com/grebenyovta-cloud/ml-course-grebenyov.git
-cd ml-course-grebenyov/module-2-house-prices
+cd ml-course-grebenyov/module-3-churn
 pip install -r requirements.txt
 jupyter notebook notebook.ipynb     # или: jupyter nbconvert --to notebook --execute --inplace notebook.ipynb
 ```
